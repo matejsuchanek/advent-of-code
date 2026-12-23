@@ -1,8 +1,5 @@
 import os
 
-with open(os.path.join('data', 'aoc16.txt')) as file:
-    init = list(map(int, file.read().strip()))
-
 
 def pairs(pos, length):
     skip = pos + 1
@@ -28,6 +25,9 @@ def process(signal):
         signal = new
     return signal
 
+
+with open(os.path.join('data', 'aoc16.txt')) as file:
+    init = list(map(int, file.read().strip()))
 
 result = process(init)
 print(''.join(str(result[i]) for i in range(8)))

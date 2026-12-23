@@ -1,3 +1,4 @@
+import os
 from functools import lru_cache
 
 
@@ -16,7 +17,8 @@ def total(x, y, size):
     return ret
 
 
-serial = int(input())
+with open(os.path.join('data', 'aoc11.txt')) as file:
+    serial = int(next(file).rstrip())
 
 best = (1, 1)
 power = total(1, 1, 3)

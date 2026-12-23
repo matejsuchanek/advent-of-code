@@ -1,9 +1,12 @@
+import os
+
 class Node:
     def __init__(self, value):
         self.value = value
         self.next = None
 
-steps = int(input())
+with open(os.path.join('data', 'aoc17.txt')) as file:
+    steps = int(next(file).rstrip())
 cap = 2017
 
 start = Node(0)

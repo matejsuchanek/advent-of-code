@@ -11,8 +11,8 @@ init = []
 with open(os.path.join('data', 'aoc14.txt')) as file:
     for line in file:
         groups = pattern.match(line).groups()
-        pos.x, pos.y, vx, vy = map(int, groups)
-        init.append((Vector(pos.x, pos.y), Vector(vx, vy)))
+        pos_x, pos_y, vx, vy = map(int, groups)
+        init.append((Vector(pos_x, pos_y), Vector(vx, vy)))
 
 robots = init[:]
 

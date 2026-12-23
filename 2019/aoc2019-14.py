@@ -1,14 +1,4 @@
-data = {}
-
-with open(os.path.join('data', 'aoc14.txt')) as file:
-    for line in file:
-        left, right = line.strip().split(' => ', 2)
-        i, out = right.split(' ')
-        inputs = []
-        for ingr in left.split(', '):
-            n, what = ingr.split(' ')
-            inputs.append((int(n), what))
-        data[out] = (int(i), inputs)
+import os
 
 
 def get_ORE(num, what, leftover):
@@ -34,6 +24,18 @@ def get_ORE(num, what, leftover):
         leftover[what] = over
     return out
 
+
+data = {}
+
+with open(os.path.join('data', 'aoc14.txt')) as file:
+    for line in map(str.rstrip, file):
+        left, right = line.split(' => ', 2)
+        i, out = right.split(' ', 2)
+        inputs = []
+        for ingr in left.split(', '):
+            n, what = ingr.split(' ')
+            inputs.append((int(n), what))
+        data[out] = (int(i), inputs)
 
 print(get_ORE(1, 'FUEL', {}))
 

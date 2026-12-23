@@ -1,3 +1,5 @@
+import os
+
 def iter_dirs():
     for i in [-1, 0, 1]:
         for j in [-1, 0, 1]:
@@ -33,5 +35,6 @@ def run(num):
 
 
 dirs = [(1, 0), (0, 1), (-1, 0), (0, -1)]
-num = int(input())
+with open(os.path.join('data', 'aoc3.txt')) as file:
+    num = int(next(file).rstrip())
 print(run(num))

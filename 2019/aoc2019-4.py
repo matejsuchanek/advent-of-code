@@ -1,4 +1,7 @@
-data = input()
+import os
+
+with open(os.path.join('data', 'aoc4.txt')) as file:
+    data = file.read()
 
 start, stop = data.split('-')
 cur  = list(map(int, start))

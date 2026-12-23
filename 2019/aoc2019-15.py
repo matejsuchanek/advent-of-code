@@ -170,7 +170,7 @@ opposite = {
 
 with open(os.path.join('data', 'aoc15.txt')) as file:
     line = next(file)
-    prog = list(map(int, line.split(',')))
+    prog = list(map(int, line.rstrip().split(',')))
 
 bot = Bot(prog)
 pos = (0, 0)

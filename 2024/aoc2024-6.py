@@ -16,7 +16,6 @@ def is_cycle(pos, face, block):
         while (new := pos + face) in my_obstacles:
             face = right[face]
         if (pos, face) in seen:
-            print(block)
             return True
 
         seen.add((pos, face))

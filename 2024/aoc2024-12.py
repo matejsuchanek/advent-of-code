@@ -27,11 +27,8 @@ def flood_fill(start, char, eq=True, dont=None):
     return seen
 
 
-grid = []
-
 with open(os.path.join('data', 'aoc12.txt')) as file:
-    for i, line in enumerate(file):
-        grid.append(line.strip())
+    grid = list(map(str.strip, file))
 
 total = discount = 0
 

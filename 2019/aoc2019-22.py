@@ -1,3 +1,5 @@
+import os
+
 deck = list(range(10007))
 with open(os.path.join('data', 'aoc22.txt')) as file:
     for line in file:

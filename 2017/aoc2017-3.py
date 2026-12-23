@@ -1,3 +1,5 @@
+import os
+
 def run(num):
     pos = (0, 0)
     i = 1
@@ -16,7 +18,8 @@ def run(num):
 
 
 dirs = [(1, 0), (0, 1), (-1, 0), (0, -1)]
-num = int(input())
+with open(os.path.join('data', 'aoc3.txt')) as file:
+    num = int(next(file).rstrip())
 
 pos = run(num)
 print(sum(map(abs, pos)))

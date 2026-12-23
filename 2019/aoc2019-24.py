@@ -1,3 +1,5 @@
+import os
+
 grid = []
 
 with open(os.path.join('data', 'aoc24.txt')) as file:

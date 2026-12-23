@@ -1,4 +1,8 @@
-init = [int(x) for x in input().split(',')]
+import os
+
+with open(os.path.join('data', 'aoc15.txt')) as file:
+    init = [int(x) for x in next(file).rstrip().split(',')]
+
 turns = {y: x for x, y in enumerate(init)}
 
 last = init[-1]

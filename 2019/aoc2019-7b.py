@@ -2,10 +2,6 @@ import os
 from itertools import permutations
 from math import inf
 
-with open(os.path.join('data', 'aoc7.txt')) as file:
-    data = file.read()
-
-init = list(map(int, data.split(',')))
 
 def run(prog, inputs, out, pc=0):
     while True:
@@ -69,6 +65,9 @@ def run(prog, inputs, out, pc=0):
 
     return True, pc
 
+
+with open(os.path.join('data', 'aoc7.txt')) as file:
+    init = list(map(int, next(file).strip().split(',')))
 
 result = -inf
 for setting in permutations(range(5, 10)):
