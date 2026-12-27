@@ -84,3 +84,40 @@ for i in range(1, side-1):
 
 print(grid[side // 2][side // 2])
 
+offset = {
+    1: (47,30),
+    2: (29,59),
+    3: (56,35),
+}
+coords = {}
+for x, row in enumerate(grid):
+    for y, n in enumerate(row):
+        coords[n] = (x, y)
+
+for tr in [
+    lambda x, y: (x, y),
+    lambda x, y: (y, side - 1 - x),
+    lambda x, y: (side - 1 - x, side - 1 - y),
+    lambda x, y: (side - 1 - y, x),
+
+    lambda x, y: (x, side - 1 - y),
+    lambda x, y: (side - 1 - y, side - 1 - x),
+    lambda x, y: (side - 1 - x, y),
+    lambda x, y: (y, x),
+]:
+    new_x, new_y = tr(*coords[1])
+    shift_x = offset[1][0] - new_x
+    shift_y = offset[1][1] - new_y
+
+    x2, y2 = tr(*coords[2])
+    x2 += shift_x
+    y2 += shift_y
+    x3, y3 = tr(*coords[3])
+    x3 += shift_x
+    y3 += shift_y
+    if (x2, y2) == offset[2] and (x3, y3) == offset[3]:
+        X, Y = tr(*coords[2026])
+        X += shift_x
+        Y += shift_y
+        print(f'{X},{Y}')
+        break
